@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulation guide: specs and programs for every console · World Video Game Atlas</title>
+<meta name="description" content="How to emulate old consoles: what computer, phone or handheld you need for each console from the NES to the PS3, which free emulators to use, how to set them up and how to get games legally.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+.em-wrap { max-width: 1100px; margin: 0 auto; }
+.em-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 18px; justify-content: center; }
+.em-tabs button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.em-tabs button.on { background: var(--accent); color: #0e0d16; border-color: var(--accent); }
+.em-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; line-height: 1.65; }
+.em-panel h2 { margin-top: 0; } .em-panel h3 { margin: 22px 0 6px; }
+.em-panel a { color: var(--accent); }
+.em-scroll { overflow-x: auto; }
+.em-tbl { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 13.5px; line-height: 1.45; }
+.em-tbl th, .em-tbl td { padding: 8px 9px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+.em-tbl th { background: var(--surface2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.em-tbl td:first-child { font-weight: 700; white-space: nowrap; }
+.lv { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface2); white-space: nowrap; }
+.lv1 { color: #4ade80; } .lv2 { color: #a3e635; } .lv3 { color: #facc15; } .lv4 { color: #fb923c; } .lv5 { color: #f87171; } .lv6 { color: #e879f9; }
+.clink { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.clink:hover { color: var(--accent); }
+.em-progs { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+.em-prog { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg2); }
+.em-prog h4 { margin: 0 0 4px; font-size: 15.5px; } .em-prog p { margin: 4px 0; font-size: 13.5px; line-height: 1.5; }
+.em-prog .for { color: var(--accent2); font-weight: 600; font-size: 12.5px; }
+.em-prog .os { color: var(--muted); font-size: 12px; }
+.em-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.em-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--bg2); }
+.em-card h3 { margin: 4px 0 6px; font-size: 16px; } .em-card p { margin: 0; font-size: 14px; }
+.em-dev { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.em-dev button { text-align: left; border: 1px solid var(--border); background: var(--bg2); color: var(--text); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 13.5px; cursor: pointer; line-height: 1.35; }
+.em-dev button b { display: block; font-size: 14.5px; }
+.em-dev button small { color: var(--muted); }
+.em-dev button.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.em-res { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.em-res h4 { margin: 0 0 6px; }
+.em-res ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.em-res .box { border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: var(--bg2); }
+.em-steps li { margin-bottom: 8px; }
+.em-dl dt { font-weight: 800; margin-top: 10px; } .em-dl dd { margin: 2px 0 0 0; color: var(--text); }
+.em-warn { background: var(--surface2); border-left: 4px solid var(--accent2); padding: 8px 12px; border-radius: 8px; }
+.em-note { font-size: 12.5px; color: var(--muted); margin-top: 20px; text-align: center; }
+@media (max-width: 700px) {
+  .em-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; scrollbar-width: none; }
+  .em-tabs button { flex: none; }
+  .em-panel { padding: 16px 14px; }
+}
+</style>
+</head>
+
+<body data-page="emulation">
+<main class="tool em-wrap">
+  <section class="hero" style="text-align:center"><p class="kicker">Guide · Emulation</p><h1>Play old games on new hardware: <span class="grad">a guide to emulation</span></h1>
+    <p class="lead">What an emulator is, how powerful your computer or phone needs to be for each console, which free programs to use, and how to get your games legally.</p></section>
+
+  <div class="em-tabs" id="tabs" role="tablist">
+    <button data-t="start" class="on">🚀 Start here</button><button data-t="check">🖥️ What can my device run?</button><button data-t="specs">📊 Specs by console</button>
+    <button data-t="programs">🧰 Programs to use</button><button data-t="devices">🎮 Devices</button><button data-t="setup">⚙️ Setting up</button>
+    <button data-t="legal">⚖️ Games, BIOS and the law</button><button data-t="words">📖 Words to know</button>
+  </div>
+
+  <section class="em-panel" id="t-start">
+    <h2>What is emulation?</h2>
+    <p>An <b>emulator</b> is a program that pretends to be a games console. It copies how the console's processor, graphics chip, sound chip and controllers behave, so a game made for that console runs on your computer, phone or handheld. The game itself comes from a copy of the cartridge or disc, called a <b>ROM</b> (cartridges) or a <b>disc image</b> (CDs, DVDs and Blu-rays).</p>
+    <p>People emulate to keep playing games whose consoles are broken, rare or expensive, to play them sharper than the original (many emulators can draw 3D games at 4K), to use save states and widescreen hacks, and to preserve games that were never re-released.</p>
+    <h3>Why some consoles need far more power than others</h3>
+    <p>Pretending to be another machine is expensive. As a rough rule, a computer needs to be <b>many times faster than the console it emulates</b>, because every instruction the console ran has to be translated, and the timing between its chips has to be kept in step. That is why a 1990 Super Nintendo runs on a cheap handheld, while a 2006 PlayStation 3 needs a strong modern gaming PC.</p>
+    <ul>
+      <li><b>8-bit and 16-bit consoles</b> (NES, Master System, Game Boy, Super Nintendo, Mega Drive): run on almost anything made in the last ten years.</li>
+      <li><b>Early 3D</b> (PlayStation, Nintendo 64, Dreamcast, PSP, DS): a Raspberry Pi 4 or a budget phone handles most games.</li>
+      <li><b>2000s consoles</b> (PlayStation 2, GameCube, Wii, 3DS, original Xbox): a decent laptop, a Steam Deck or a recent mid-range phone.</li>
+      <li><b>HD consoles</b> (Wii U, PlayStation 3, Xbox 360): a gaming PC with a strong processor.</li>
+    </ul>
+    <h3>The short version</h3>
+    <ol>
+      <li>Check what your device can handle in <a href="#check" data-go="check">What can my device run?</a></li>
+      <li>Install the recommended program for your console from its <b>official website</b> (see <a href="#programs" data-go="programs">Programs to use</a>). They are all free.</li>
+      <li>Use games you own, copied from your own cartridges and discs, or buy official re-releases (see <a href="#legal" data-go="legal">Games, BIOS and the law</a>).</li>
+      <li>Connect a controller, start at the original resolution, then raise it until the game stops running smoothly.</li>
+    </ol>
+  </section>
+
+  <section class="em-panel" id="t-check" hidden>
+    <h2>What can my device run?</h2>
+    <p class="muted">Pick the closest match to your device. This is a guide, not a promise: some games on every console are harder to run than others.</p>
+    <div class="em-dev" id="dev"></div>
+    <div id="res"></div>
+  </section>
+
+  <section class="em-panel" id="t-specs" hidden>
+    <h2>Specs by console</h2>
+    <p class="muted">"Minimum" means most games are playable at the original resolution. "Comfortable" means full speed in almost every game, with the picture raised to HD or more. Processor speed per core matters most for emulation; the number of cores and the graphics card matter less, except for the newest consoles.</p>
+    <div class="em-scroll"><table class="em-tbl" id="spec"></table></div>
+    <p class="muted small">Reference points: a <b>budget phone</b> is a 2021 or newer phone around $150–250; a <b>mid-range laptop</b> has an Intel Core i5 of 8th generation or newer, or an AMD Ryzen 5 3000 or newer, with built-in graphics; a <b>gaming PC</b> has a 6-core processor from 2020 or newer (Ryzen 5 5600 or Core i5-12400) and a graphics card like a GeForce GTX 1660 or Radeon RX 6600; a <b>strong gaming PC</b> has a Ryzen 7 7700 or Core i5-13600K or better, 16 GB of memory and an RTX 3060-class card.</p>
+  </section>
+
+  <section class="em-panel" id="t-programs" hidden>
+    <h2>Programs to use</h2>
+    <p>Every program here is <b>free</b>, and most are open source. Download them only from the official site linked here. Sites that ask you to pay for an emulator, or bundle it with "free games", are usually scams or malware.</p>
+    <h3>All-in-one: RetroArch</h3>
+    <p><a href="https://www.retroarch.com/" target="_blank" rel="noopener">RetroArch</a> is one program that runs dozens of emulators, called <b>cores</b>, behind one menu, with the same controller setup, save states, shaders and run-ahead (which cuts input delay) for every console. It runs on Windows, Mac, Linux, Android, iPhone, Steam and the Raspberry Pi. It is the easiest way to cover the 8-bit to PlayStation era. For the 2000s consoles and newer, the standalone programs below usually work better.</p>
+    <div class="em-progs" id="progs"></div>
+    <h3>A note on Nintendo Switch</h3>
+    <p>The two best-known Switch emulators, yuzu and Ryujinx, stopped in 2024 after legal action by Nintendo, and their official downloads are gone. Copies offered under those names now are unofficial, and some are malware. This guide doesn't recommend a Switch emulator. To play Switch games, use a Switch.</p>
+  </section>
+
+  <section class="em-panel" id="t-devices" hidden>
+    <h2>Devices that are good for emulation</h2>
+    <div class="em-cards">
+      <div class="em-card"><h3>💻 Windows or Linux PC</h3><p>The most complete option: every emulator in this guide runs on Windows, and nearly all of them on Linux. A gaming PC runs everything up to PS3 and Xbox 360. Frontends like <b>LaunchBox</b> (Windows) or <b>ES-DE</b> put your whole collection in one menu.</p></div>
+      <div class="em-card"><h3>🎮 Steam Deck and PC handhelds</h3><p>The Steam Deck runs up to PS2, GameCube, Wii, 3DS, Wii U and some PS3 games well. <b>EmuDeck</b> installs and sets up the emulators for you. Windows handhelds (ROG Ally, Legion Go) are similar, a bit faster, with a bit more setup.</p></div>
+      <div class="em-card"><h3>🍎 Mac</h3><p>Apple-silicon Macs (M1 and newer) are strong. Dolphin, PPSSPP, DuckStation, PCSX2, RPCS3 and RetroArch have native Mac versions, and <b>OpenEmu</b> is a polished all-in-one for older consoles.</p></div>
+      <div class="em-card"><h3>📱 Android phones and handhelds</h3><p>A phone with a recent Snapdragon chip runs up to GameCube, Wii and 3DS. Android gaming handhelds (Retroid Pocket, AYN Odin, Anbernic) add real buttons. Use RetroArch, PPSSPP, Dolphin, DuckStation, melonDS and Azahar from the Play Store or their official sites.</p></div>
+      <div class="em-card"><h3>📱 iPhone and iPad</h3><p>Apple has allowed emulators in the App Store since 2024: <b>Delta</b> (Nintendo consoles up to the DS), <b>RetroArch</b>, <b>PPSSPP</b> and <b>Gamma</b> (PlayStation). iPhones can't speed up emulation the way other devices do (no "JIT"), so the 2000s consoles and newer mostly don't run well.</p></div>
+      <div class="em-card"><h3>🍓 Raspberry Pi</h3><p>A Pi 4 or Pi 5 is a cheap, quiet retro box for the TV. Install <b>Batocera</b>, <b>RetroPie</b> or <b>Lakka</b> on a memory card. Good up to PlayStation, most N64 and Dreamcast, and some PSP. A Pi 5 handles some GameCube and PS2, but not well.</p></div>
+      <div class="em-card"><h3>🕹️ Cheap Linux handhelds</h3><p>Handhelds around $50–100 (Miyoo Mini, Anbernic RG35XX and similar) are great for Game Boy, NES, SNES, Mega Drive, arcade and PlayStation. They come with their own systems; <b>OnionOS</b>, <b>muOS</b> and <b>Knulli</b> are popular community replacements. Buy them without games preloaded.</p></div>
+      <div class="em-card"><h3>📺 Official mini consoles</h3><p>The SNES Classic, Mega Drive Mini, PlayStation Classic and others are emulators in a box, with licensed games. Collections on modern consoles (Nintendo Switch Online, PlayStation Plus classics, Xbox backward compatibility) are emulation too.</p></div>
+    </div>
+  </section>
+
+  <section class="em-panel" id="t-setup" hidden>
+    <h2>Setting up, step by step</h2>
+    <ol class="em-steps">
+      <li><b>Install the emulator</b> from its official site or app store. On a Steam Deck, EmuDeck does steps 1 to 4 for you.</li>
+      <li><b>Make a games folder</b> with one subfolder per console (for example <code>Games/PS2</code>). Keep file names tidy: frontends and cover-art downloaders match on them.</li>
+      <li><b>Add the BIOS if the console needs one.</b> PlayStation, PlayStation 2, PS3 (firmware), Sega Saturn, Sega CD, Neo Geo and the original Xbox need system files from the real console. Dump them from your own console, or for PS3 download the official firmware from Sony's site. Cartridge consoles and Nintendo's discs up to the Wii don't need one.</li>
+      <li><b>Set up your controller.</b> Xbox, PlayStation and Switch Pro controllers all work over USB or Bluetooth. For a Wii, use Dolphin's emulated Wii Remote, or connect a real Wii Remote with a Bluetooth adapter.</li>
+      <li><b>Start simple.</b> Run a game at the original resolution with the default settings. If it runs at full speed, raise <b>internal resolution</b> one step at a time (2×, then 3×). 3× on PS2 and GameCube is roughly 1080p.</li>
+      <li><b>Pick the graphics backend.</b> Try <b>Vulkan</b> first on Windows, Linux and Android. On a Mac, use Metal (or Vulkan through MoltenVK if that's the only choice).</li>
+      <li><b>Expect some stutter the first time.</b> The PS3, Xbox 360, Wii U and GameCube emulators build "shaders" the first time an effect appears. Most now hide it with asynchronous shader compiling or a shader cache; it gets smoother the longer you play.</li>
+      <li><b>Save the safe way.</b> Save states are handy, but they can break when the emulator updates. Use the game's own save system for long games, and keep a backup of your saves folder.</li>
+      <li><b>Keep it updated.</b> Dolphin, PCSX2, RPCS3, Cemu and Xenia improve every month. Check the emulator's compatibility list for your game: it lists known fixes and problem games.</li>
+    </ol>
+    <h3>When a game runs slowly</h3>
+    <ul>
+      <li>Lower the internal resolution first; it's the biggest cost.</li>
+      <li>Turn off accuracy options you don't need, but put them back if a game glitches.</li>
+      <li>On laptops, plug in the charger and choose the high-performance power mode.</li>
+      <li>On PCs with two graphics chips, make sure the emulator uses the strong one.</li>
+      <li>Close web browsers and other heavy programs.</li>
+    </ul>
+  </section>
+
+  <section class="em-panel" id="t-legal" hidden>
+    <h2>Games, BIOS files and the law</h2>
+    <p class="em-warn">This is general information, not legal advice. Laws differ by country.</p>
+    <h3>Emulators are legal</h3>
+    <p>Writing and using an emulator is legal in the United States and most other countries, as long as it doesn't contain the console maker's copyrighted code. Two US court cases from 2000, <i>Sony v. Connectix</i> (the Virtual Game Station PlayStation emulator) and <i>Sony v. Bleem</i>, are often cited. Emulators that ship with copyrighted keys or BIOS files, or that are built to get around copy protection, are on much weaker ground. That's part of why the Switch emulators were shut down.</p>
+    <h3>Games and BIOS files are a different matter</h3>
+    <p>Games and console BIOS files are copyrighted. In most countries, <b>downloading a copy of a game you haven't bought is copyright infringement</b>, even if the game is old or out of print, and "I own the cartridge" is generally not a defence for downloading someone else's copy. This site doesn't link to download sites.</p>
+    <h3>Legal ways to get games</h3>
+    <ul>
+      <li><b>Copy your own games.</b> Disc games from PlayStation, PS2, Dreamcast, Saturn and the original Xbox can usually be copied with a PC disc drive (or a compatible Blu-ray drive for PS3). GameCube and Wii discs can be copied with a Wii running the homebrew tool CleanRip. For cartridges, use a USB cartridge dumper such as the open-source Cartridge Reader. Many 3DS, Wii U and Switch owners copy their own games with homebrew tools on the console itself.</li>
+      <li><b>Copy your own BIOS</b> the same way, from your own console, using the dumping tools the emulator's guide recommends.</li>
+      <li><b>Buy official re-releases</b>: Nintendo Switch Online, PlayStation Plus classics, Xbox backward compatibility, GOG, Steam, Antstream Arcade, Evercade cartridges, and collections like the Mega Drive or Atari 50 collections.</li>
+      <li><b>Play homebrew</b>: new games made by fans for old consoles, many free on itch.io, some sold on real cartridges.</li>
+      <li><b>Freely released games</b>: a few makers have released old games for free; check the maker's own site.</li>
+    </ul>
+    <h3>Stay safe</h3>
+    <ul>
+      <li>Download emulators only from their official site, GitHub page or app store.</li>
+      <li>Avoid "emulator" apps covered in ads, apps that ask for payment for a free emulator, and handhelds sold "with 10,000 games".</li>
+      <li>Game files never need to be ".exe" files: a "ROM" that's an .exe is malware.</li>
+    </ul>
+  </section>
+
+  <section class="em-panel" id="t-words" hidden>
+    <h2>Words to know</h2>
+    <dl class="em-dl">
+      <dt>ROM</dt><dd>A copy of a game cartridge's contents, in one file.</dd>
+      <dt>Disc image (ISO, BIN/CUE, CHD, RVZ)</dt><dd>A copy of a game disc. CHD (for CD and DVD games) and RVZ (Dolphin) are compressed formats that save a lot of space without losing anything.</dd>
+      <dt>BIOS / firmware</dt><dd>The console's built-in start-up software. Some emulators need it; you copy it from your own console.</dd>
+      <dt>Core</dt><dd>An emulator packaged to run inside RetroArch.</dd>
+      <dt>Frontend</dt><dd>A menu program that shows your games with box art and starts the right emulator: ES-DE, LaunchBox, Pegasus, RetroArch's own menu.</dd>
+      <dt>HLE and LLE</dt><dd>High-level emulation fakes what a part of the console does (faster). Low-level emulation copies how the part works inside (more accurate, slower).</dd>
+      <dt>JIT / dynarec</dt><dd>Translating the console's code into your device's code on the fly, much faster than interpreting it line by line. iPhones don't allow it for App Store apps, which is why heavy consoles run poorly there.</dd>
+      <dt>Internal resolution / upscaling</dt><dd>Drawing a 3D game at a higher resolution than the console did. The biggest picture upgrade, and the biggest cost.</dd>
+      <dt>Shaders (filters)</dt><dd>Visual filters that imitate an old CRT TV or a handheld's screen, or smooth pixel art.</dd>
+      <dt>Shader stutter</dt><dd>Short pauses the first time a new graphic effect appears, while the emulator translates it. A shader cache stores the result so it only happens once.</dd>
+      <dt>Save state</dt><dd>A snapshot of the whole game at one moment that you can reload at any time, even where the game had no save point.</dd>
+      <dt>Run-ahead</dt><dd>A RetroArch feature that runs frames ahead in the background to remove the input delay the original game had.</dd>
+      <dt>Accuracy</dt><dd>How exactly an emulator copies the console, including its bugs and timing. Accuracy-focused emulators (bsnes, ares, Mesen) need more power.</dd>
+      <dt>Homebrew</dt><dd>Software made by fans for a console, and also the tools that let you run it on the real console.</dd>
+    </dl>
+  </section>
+
+  <p class="em-note">Program names belong to their makers; this page isn't connected to any of them or to any console maker. Spec advice reflects the emulators as of late 2026. Check each emulator's own compatibility list for a specific game.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="vgart.js"></script>
+<script src="wikitext.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), esc = MA.esc;
+  const LV = ["", "Cheap handheld or Raspberry Pi 3", "Raspberry Pi 4/5 or budget phone", "Mid-range laptop or phone", "Steam Deck, Apple M1 or gaming laptop", "Gaming PC", "Strong gaming PC"];
+  const LVS = ["", "Anything", "Raspberry Pi 4 / budget phone", "Mid-range laptop", "Steam Deck / M1 Mac", "Gaming PC", "Strong gaming PC"];
+  // console, Wikidata id (for its entry), minimum level, comfortable level, programs, notes
+  const C = [
+    ["Atari 2600", 206261, 1, 1, "Stella, RetroArch", "Runs on anything."],
+    ["NES", 172742, 1, 1, "Mesen, RetroArch (Mesen or FCEUmm core)", "Mesen is the most accurate."],
+    ["Sega Master System", 209868, 1, 1, "RetroArch (Genesis Plus GX core)", ""],
+    ["Game Boy and Game Boy Color", 186437, 1, 1, "mGBA, SameBoy, RetroArch", ""],
+    ["Sega Game Gear", 751719, 1, 1, "RetroArch (Genesis Plus GX core)", ""],
+    ["Super Nintendo", 183259, 1, 2, "Snes9x, bsnes, Mesen, RetroArch", "Snes9x is light; bsnes is exact but needs a Pi 4 or better."],
+    ["Sega Genesis / Mega Drive", 10676, 1, 1, "RetroArch (Genesis Plus GX core), BlastEm", "Sega CD and 32X work too (Genesis Plus GX and PicoDrive)."],
+    ["TurboGrafx-16 / PC Engine", 1057377, 1, 1, "RetroArch (Beetle PCE core), Mesen", "CD games need the System Card BIOS."],
+    ["Neo Geo", 1054350, 1, 2, "FinalBurn Neo, MAME", "Needs the Neo Geo BIOS file."],
+    ["Game Boy Advance", 188642, 1, 2, "mGBA, RetroArch (mGBA core)", ""],
+    ["Arcade machines", 0, 1, 4, "MAME, FinalBurn Neo", "Depends on the machine: 1980s games run anywhere, late-1990s 3D arcade boards need a gaming PC."],
+    ["PlayStation", 10677, 1, 2, "DuckStation, RetroArch (SwanStation or Beetle PSX)", "Needs a PS1 BIOS. DuckStation can upscale and remove wobbly polygons."],
+    ["Nintendo 64", 184839, 2, 3, "simple64, Rosalie's Mupen GUI, ares, RetroArch (Mupen64Plus-Next)", "Some games are still hard to get perfect; try a second emulator if one glitches."],
+    ["Nintendo DS", 170323, 2, 3, "melonDS, DeSmuME, Delta (iPhone)", "Handhelds with two screens or a touch screen work best."],
+    ["PlayStation Portable", 170325, 2, 3, "PPSSPP", "One of the best emulators; runs on almost everything, including iPhone."],
+    ["Dreamcast", 184198, 2, 3, "Flycast, RetroArch (Flycast core)", "BIOS optional in Flycast but recommended."],
+    ["Sega Saturn", 200912, 3, 4, "Mednafen / RetroArch (Beetle Saturn), Yaba Sanshiro", "Hard to emulate (two processors and many chips); needs strong per-core speed. Needs the Saturn BIOS."],
+    ["GameCube", 182172, 3, 4, "Dolphin", "Dolphin is excellent; runs very well on Steam Deck and recent Android chips."],
+    ["Wii", 8079, 3, 4, "Dolphin", "Use a real Wii Remote with a Bluetooth adapter, or map motion to a controller."],
+    ["PlayStation 2", 10680, 3, 5, "PCSX2 (Windows, Mac, Linux)", "Needs a PS2 BIOS. Strong per-core speed matters most. There is no official PCSX2 for Android."],
+    ["Nintendo 3DS", 203597, 3, 4, "Azahar (continuation of Citra)", "Citra stopped in 2024; Azahar carries on the code. Needs your own 3DS system files for some games."],
+    ["Xbox", 132020, 4, 5, "xemu", "Needs files dumped from your own Xbox (BIOS, MCPX boot ROM, hard drive image)."],
+    ["PlayStation Vita", 188808, 4, 5, "Vita3K", "Many games playable, some not yet. Needs the free official Vita firmware."],
+    ["Wii U", 56942, 4, 5, "Cemu", "Very good. Runs many games on Steam Deck; a gaming PC runs most at 4K."],
+    ["Xbox 360", 48263, 5, 6, "Xenia (Canary build)", "Many games playable, but plenty still have bugs. Needs a recent graphics card with Vulkan or DirectX 12."],
+    ["PlayStation 3", 10683, 5, 6, "RPCS3", "The hardest console here. Needs a strong 6- to 8-core processor (with AVX2), 16 GB memory and the free official PS3 firmware. Thousands of games are playable."],
+    ["PlayStation 4", 5014725, 6, 7, "shadPS4 (experimental)", "Early days: a growing list of games starts, few are fully playable."],
+    ["Nintendo Switch", 19610114, 0, 0, "No recommendation", "The main emulators were shut down in 2024 after legal action; see Programs to use."],
+  ];
+  const lv = n => n ? (n > 6 ? `<span class="lv lv6">Beyond today's PCs</span>` : `<span class="lv lv${n}">${LVS[n]}</span>`) : `<span class="lv">–</span>`;
+  const cl = c => c[1] ? `<span class="clink" data-k="console" data-q="${c[1]}" tabindex="0" role="button">${esc(c[0])}</span>` : esc(c[0]);
+  $("#spec").innerHTML = `<thead><tr><th>Console</th><th>Minimum</th><th>Comfortable (HD)</th><th>Programs</th><th>Notes</th></tr></thead><tbody>` +
+    C.map(c => `<tr><td>${cl(c)}</td><td>${lv(c[2])}</td><td>${lv(c[3])}</td><td>${esc(c[4])}</td><td>${esc(c[5])}</td></tr>`).join("") + "</tbody>";
+  // devices for the checker: name, detail, level, note
+  const DEV = [
+    ["Cheap Linux handheld", "Miyoo Mini, Anbernic RG35XX and similar", 1, ""],
+    ["Raspberry Pi 3 or a PC from before 2012", "", 1, ""],
+    ["Raspberry Pi 4 or 5", "with Batocera, RetroPie or Lakka", 2, "A Pi 5 runs some GameCube and PS2 games, but not reliably."],
+    ["Budget Android phone or handheld", "2021+, about $150–250", 2, ""],
+    ["iPhone or iPad", "2020 or newer", 2, "iPhones can't use JIT, so the 2000s consoles run poorly even on new models. Up to DS, PSP and PlayStation is the sweet spot."],
+    ["Older or office laptop", "Intel Core i5 8th gen+ / Ryzen 3000+, built-in graphics", 3, ""],
+    ["Mid-range Android phone or handheld", "Snapdragon 845–865 class (Retroid Pocket 4 Pro, Odin 2 Mini class)", 3, "No official PS2 emulator on Android."],
+    ["Steam Deck or ROG Ally / Legion Go", "", 4, "EmuDeck sets everything up."],
+    ["Mac with Apple M1 or newer", "", 4, "Xenia, xemu and Vita3K are weaker on Mac."],
+    ["High-end Android", "Snapdragon 8 Gen 2 or newer (Retroid Pocket 5, Odin 2, flagship phones)", 4, "No official PS2, Xbox, Wii U or PS3 emulators on Android."],
+    ["Gaming PC or laptop", "6-core 2020+, GTX 1660 / RX 6600 class", 5, ""],
+    ["Strong gaming PC", "Ryzen 7 7700 / Core i5-13600K or better, RTX 3060+, 16 GB", 6, ""],
+  ];
+  $("#dev").innerHTML = DEV.map((d, i) => `<button data-i="${i}"><b>${esc(d[0])}</b>${d[1] ? `<small>${esc(d[1])}</small>` : ""}</button>`).join("");
+  function check(i) {
+    const d = DEV[i], L = d[2]; document.querySelectorAll("#dev button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    const A = C.filter(c => c[2]), great = A.filter(c => L >= c[3]), ok = A.filter(c => L >= c[2] && L < c[3]), some = A.filter(c => L === c[2] - 1), no = A.filter(c => L < c[2] - 1);
+    const box = (t, list, e) => list.length ? `<div class="box"><h4>${e} ${t}</h4><ul>${list.map(c => `<li>${cl(c)}</li>`).join("")}</ul></div>` : "";
+    $("#res").innerHTML = (d[3] ? `<p class="em-warn">${esc(d[3])}</p>` : "") + `<div class="em-res">${box("Runs great, even sharper than the original", great, "🟢")}${box("Playable at the original resolution", ok, "🟡")}${box("Some games, with slowdowns", some, "🟠")}${box("Too heavy for this device", no, "🔴")}</div>`;
+  }
+  $("#dev").onclick = e => { const b = e.target.closest("button"); if (b) check(+b.dataset.i); };
+  check(7);
+  // programs
+  const P = [
+    ["RetroArch", "https://www.retroarch.com/", "Dozens of consoles through cores", "Windows, Mac, Linux, Android, iPhone, Steam", "One menu, controller setup, save states, shaders and run-ahead for every console."],
+    ["Dolphin", "https://dolphin-emu.org/", "GameCube and Wii", "Windows, Mac, Linux, Android", "One of the best emulators made. Upscaling, widescreen, online play."],
+    ["PCSX2", "https://pcsx2.net/", "PlayStation 2", "Windows, Mac, Linux", "Nearly every PS2 game runs. Needs a PS2 BIOS from your console."],
+    ["DuckStation", "https://github.com/stenzek/duckstation", "PlayStation", "Windows, Mac, Linux, Android", "Fast and accurate, with upscaling and texture fixes."],
+    ["RPCS3", "https://rpcs3.net/", "PlayStation 3", "Windows, Mac, Linux", "Thousands of playable games; needs a strong processor."],
+    ["PPSSPP", "https://www.ppsspp.org/", "PlayStation Portable", "Everything, including iPhone", "Runs well even on cheap devices."],
+    ["Vita3K", "https://vita3k.org/", "PlayStation Vita", "Windows, Mac, Linux, Android", "Improving fast; check its compatibility list."],
+    ["shadPS4", "https://shadps4.net/", "PlayStation 4", "Windows, Mac, Linux", "Experimental."],
+    ["Cemu", "https://cemu.info/", "Wii U", "Windows, Linux, Mac", "Runs most of the Wii U's best games well."],
+    ["Azahar", "https://azahar-emu.org/", "Nintendo 3DS", "Windows, Mac, Linux, Android", "Continues the Citra 3DS emulator, which stopped in 2024."],
+    ["melonDS", "https://melonds.kuribo64.net/", "Nintendo DS", "Windows, Mac, Linux (Android version by the community)", "Accurate, with local wireless and upscaling."],
+    ["mGBA", "https://mgba.io/", "Game Boy, Game Boy Color, Game Boy Advance", "Windows, Mac, Linux, RetroArch", "Accurate and light."],
+    ["simple64", "https://simple64.github.io/", "Nintendo 64", "Windows, Linux", "Accuracy-focused, with online play."],
+    ["Rosalie's Mupen GUI", "https://github.com/Rosalie241/RMG", "Nintendo 64", "Windows, Linux", "Easy, modern Mupen64Plus front end."],
+    ["ares", "https://ares-emu.net/", "Many consoles up to Nintendo 64", "Windows, Mac, Linux", "Very accurate multi-console emulator."],
+    ["Mesen", "https://www.mesen.ca/", "NES, SNES, Game Boy, GBA, PC Engine, Master System", "Windows, Mac, Linux", "Accurate, with great debugging tools."],
+    ["Snes9x", "https://www.snes9x.com/", "Super Nintendo", "Windows, Mac, Linux and more", "Fast and light."],
+    ["Flycast", "https://github.com/flyinghead/flycast", "Dreamcast, NAOMI, Atomiswave", "Windows, Mac, Linux, Android", "Upscaling and online play for some games."],
+    ["Mednafen", "https://mednafen.github.io/", "Saturn, PlayStation, PC Engine and more", "Windows, Linux, Mac", "Accurate; the Beetle cores in RetroArch are based on it."],
+    ["xemu", "https://xemu.app/", "Original Xbox", "Windows, Mac, Linux", "Needs files dumped from your own Xbox."],
+    ["Xenia", "https://xenia.jp/", "Xbox 360", "Windows (Linux in progress)", "Use the Canary build; check the game list first."],
+    ["MAME", "https://www.mamedev.org/", "Arcade machines and old computers", "Windows, Mac, Linux", "Preserves thousands of arcade boards."],
+    ["FinalBurn Neo", "https://github.com/finalburnneo/FBNeo", "Arcade (Capcom, SNK, Neo Geo)", "Windows, Linux, RetroArch", "Fast; great for fighting games and online play."],
+    ["Stella", "https://stella-emu.github.io/", "Atari 2600", "Windows, Mac, Linux", ""],
+    ["DOSBox Staging", "https://www.dosbox-staging.org/", "DOS PC games", "Windows, Mac, Linux", "For old PC games; many are sold DRM-free on GOG."],
+    ["ScummVM", "https://www.scummvm.org/", "Classic adventure games", "Almost everything", "Replaces the engine of LucasArts, Sierra and other adventure games. Several games are free on its site."],
+    ["OpenEmu", "https://openemu.org/", "Older consoles, up to Nintendo 64, PlayStation and DS", "Mac", "A polished all-in-one for Mac."],
+    ["Delta", "https://deltaemulator.com/", "NES to Nintendo DS", "iPhone, iPad (App Store)", "The easiest start on iPhone."],
+    ["EmuDeck", "https://www.emudeck.com/", "Sets up all of the above", "Steam Deck, Linux, Windows", "Installs and configures emulators and adds games to Steam."],
+    ["Batocera", "https://batocera.org/", "A ready-made emulation system", "Raspberry Pi, PCs, some handhelds", "Boot from a USB stick or memory card and play."],
+    ["RetroPie", "https://retropie.org.uk/", "A ready-made emulation system", "Raspberry Pi", "The classic Pi setup."],
+    ["ES-DE", "https://es-de.org/", "Frontend for your whole collection", "Windows, Mac, Linux, Android", "One menu with box art that starts the right emulator."],
+  ];
+  $("#progs").innerHTML = P.map(p => `<div class="em-prog"><h4><a href="${p[1]}" target="_blank" rel="noopener">${esc(p[0])} ↗</a></h4><p class="for">${esc(p[2])}</p><p class="os">${esc(p[3])}</p>${p[4] ? `<p>${esc(p[4])}</p>` : ""}</div>`).join("");
+  // tabs
+  function tab(t) { if (!document.getElementById("t-" + t)) t = "start"; document.querySelectorAll(".em-panel").forEach(p => p.hidden = p.id !== "t-" + t);
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); const on = $("#tabs .on"); if (on) on.scrollIntoView({ block: "nearest", inline: "center" }); }
+  $("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; history.replaceState(null, "", "#" + b.dataset.t); tab(b.dataset.t); };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.go); tab(a.dataset.go); $("#tabs").scrollIntoView({ block: "start" }); });
+  tab(location.hash.slice(1));
+})();
+</script>
+<script src="chat.js" data-site="World Video Game Atlas" data-repo="enzo-bet/world-video-game-atlas" data-repo-id="R_kgDOWTP77A" data-category="General" data-category-id="DIC_kwDOWTP77M4DNdQk" defer></script>
+<script src="atlas-links.js" data-site="vg" defer></script>
+<script src="/mobile.js" defer></script>
+</body>
+</html>
